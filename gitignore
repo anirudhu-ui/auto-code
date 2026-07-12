@@ -1,0 +1,34 @@
+# secrets / env
+.env
+*.env
+
+# auth / session data — never commit, this is live login state
+.chrome-profile/
+cookies/*.json
+storage_state.json
+
+# logs & generated artifacts
+logs/*.xlsx
+logs/*.log
+log.txt
+solutions/**/*.java
+solutions/**/*.meta.json
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# packaging (from pyproject.toml / pip install -e .)
+*.egg-info/
+
+# editor / OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
