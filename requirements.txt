@@ -1,0 +1,14 @@
+# Python 3.13 compatible pins.
+# - playwright 1.49+ ships wheels for CPython 3.13
+# - greenlet 3.1+ is the first line with 3.13 support (transitive via playwright)
+# - lxml 5.3+ has 3.13 wheels
+# - groq 0.13+ tested on 3.13
+playwright>=1.49.1,<2.0
+greenlet>=3.1.1                # explicit floor; playwright pulls it in
+groq>=0.13.0,<1.0
+openpyxl>=3.1.5,<4.0
+python-dotenv>=1.0.1,<2.0
+tenacity>=9.0.0,<10.0
+beautifulsoup4>=4.12.3,<5.0
+lxml>=5.3.0,<6.0
+browser-cookie3>=0.19.1,<1.0   # reads cookies from user's desktop Chrome

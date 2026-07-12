@@ -1,0 +1,335 @@
+<mxfile host="app.diagrams.net" modified="2026-07-11T00:00:00.000Z" agent="claude-code" version="24.0.0">
+  <diagram id="coding-agent-workflow" name="coding-agent workflow">
+    <mxGraphModel dx="1800" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ============ TITLE ============ -->
+        <mxCell id="title" value="coding-agent — end-to-end workflow&#10;LeetCode / Codeforces / HackerRank / CodeChef · Java · Groq LLM + Playwright" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1520" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ============ LEGEND ============ -->
+        <mxCell id="legend_container" value="Legend" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="80" width="270" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_entry" value="CLI entry point" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1305" y="105" width="115" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_module" value="Code module" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="105" width="115" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_decision" value="Decision / branch" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1305" y="135" width="115" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_storage" value="Filesystem artifact" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="135" width="115" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_external" value="External service" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1305" y="165" width="115" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_config" value="Config / constants" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="165" width="115" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_flow_a" value="─── code call / data flow" style="text;html=1;align=left;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1305" y="195" width="240" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ============ CONFIG SECTION (left, spans vertically) ============ -->
+        <mxCell id="config" value="src/config.py&#10;&#10;• ROOT, COOKIE_DIR, SOL_DIR, LOG_DIR&#10;• GROQ_API_KEY (env)&#10;• GROQ_MODEL = qwen/qwen3-32b&#10;• GROQ_FALLBACK = llama-3.3-70b&#10;• PLATFORMS, PLATFORM_URLS&#10;• LANG_CODE per platform&#10;• DRY_RUN, HEADLESS, PROBLEMS_PER_RUN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;align=left;verticalAlign=top;fontSize=10;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="240" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="dotenv" value=".env&#10;GROQ_API_KEY=..." style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="260" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_env_config" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#666666;" edge="1" parent="1" source="dotenv" target="config">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============ LOGIN FLOW ============ -->
+        <mxCell id="section_login" value="1. Cookie capture (once per platform)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#666666;dashed=1;verticalAlign=top;fontStyle=1;fontSize=12;align=left;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="320" y="90" width="960" height="270" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cli_login" value="$ python -m src.login &lt;platform&gt; [--launch]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="130" width="280" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="login_mod" value="src/login.py&#10;capture()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="380" y="200" width="200" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dec_launch" value="--launch?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="640" y="200" width="110" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="path_a" value="Path A — browser-cookie3&#10;Reads Chrome SQLite cookie store&#10;+ DPAPI. Fails on Chrome 127+&#10;due to App-Bound Encryption." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="800" y="130" width="220" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dec_a_ok" value="A worked?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="145" width="110" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="path_b" value="Path B — CDP launch&#10;subprocess: chrome.exe with&#10;--remote-debugging-port=9222&#10;--user-data-dir=.chrome-profile&#10;User logs in (GitHub/Google OAuth&#10;skips reCAPTCHA), presses Enter,&#10;Playwright connect_over_cdp reads&#10;cookies from live context." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="800" y="230" width="260" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="chrome_profile" value=".chrome-profile/&#10;(persistent — sign-in survives)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="230" width="180" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cookie_out" value="cookies/&lt;platform&gt;.json&#10;(playwright format)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="300" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- login edges -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="cli_login" target="login_mod">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="login_mod" target="dec_launch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;" edge="1" parent="1" source="dec_launch" target="path_a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;" edge="1" parent="1" source="dec_launch" target="path_b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="path_a" target="dec_a_ok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="no — fallback" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;" edge="1" parent="1" source="dec_a_ok" target="path_b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="path_b" target="chrome_profile">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="ctx.cookies()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;" edge="1" parent="1" source="path_b" target="cookie_out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="ok — save" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;" edge="1" parent="1" source="dec_a_ok" target="cookie_out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============ MAIN RUNNER ============ -->
+        <mxCell id="section_main" value="2. Runner — src/main.py" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#666666;dashed=1;verticalAlign=top;fontStyle=1;fontSize=12;align=left;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="320" y="380" width="960" height="340" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cli_main" value="$ python -m src.main [--submit] [--submit-pending]&#10;                     [--platform X] [--count N]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="420" width="320" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dec_submit_flag" value="--submit or&#10;--submit-pending?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="700" y="415" width="140" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="submit_pending" value="submit_pending(platform_filter)&#10;&#10;• list_pending() scans Excel for&#10;  Status == 'dry-run'&#10;• returned LIFO (newest first — stack)&#10;• filtered by --platform if set&#10;• group by platform → one browser session each&#10;• for each row: load solution file + .meta.json&#10;• agent.submit(page, problem, code)&#10;• mark_status(row, verdict, runtime) in place" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="360" y="500" width="320" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dec_only_pending" value="--submit-pending?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="720" y="500" width="140" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="run_loop" value="for _ in range(count):&#10;    platform = args.platform&#10;               or random.choice(PLATFORMS)&#10;    run_one(platform, submit=args.submit)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="900" y="500" width="340" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="end_pending_only" value="DONE&#10;(backlog only)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="740" y="620" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- main edges -->
+        <mxCell id="e_cli_main" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="cli_main" target="dec_submit_flag">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sub_yes" value="yes — drain first" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;" edge="1" parent="1" source="dec_submit_flag" target="submit_pending">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sub_no" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;" edge="1" parent="1" source="dec_submit_flag" target="run_loop">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pending_next" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="submit_pending" target="dec_only_pending">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_only_yes" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;" edge="1" parent="1" source="dec_only_pending" target="end_pending_only">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_only_no" value="no — also pick new" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;" edge="1" parent="1" source="dec_only_pending" target="run_loop">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============ PER-PROBLEM PIPELINE ============ -->
+        <mxCell id="section_one" value="3. run_one() per problem" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#666666;dashed=1;verticalAlign=top;fontStyle=1;fontSize=12;align=left;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="740" width="1240" height="440" as="geometry" />
+        </mxCell>
+
+        <mxCell id="base_session" value="src/agents/base.py — BaseAgent.run_session()&#10;&#10;• sync_playwright → chromium.launch(channel='chrome')&#10;• disable-blink-features=AutomationControlled&#10;• ignore --enable-automation&#10;• browser.new_context() + _load_cookies() from cookies/&lt;platform&gt;.json&#10;• yields page" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="780" width="360" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pick" value="agent.pick_random_problem(page)&#10;&#10;LeetCode: GraphQL problemsetQuestionList&#10;  (headers: x-csrftoken, referer, origin)&#10;  → random from free (isPaidOnly=False)&#10;  → Q_DETAIL by titleSlug&#10;  → Problem(no, title, diff, tags, url, statement, starter_code)&#10;&#10;Codeforces: scrape /problemset&#10;HackerRank: interviewprep tracks&#10;CodeChef: browse problems" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="440" y="780" width="360" height="200" as="geometry" />
+        </mxCell>
+
+        <mxCell id="solver" value="src/solver.py — solve()&#10;&#10;• Groq SDK, model=qwen/qwen3-32b&#10;• fallback llama-3.3-70b-versatile&#10;• tenacity retry/backoff&#10;• strip HTML from statement (bs4+lxml)&#10;• prompt: language=java, platform hints&#10;• extract ```java fenced block&#10;• returns (code, model)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="820" y="780" width="300" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="save_sol" value="save_solution() in main.py&#10;&#10;• solutions/&lt;platform&gt;/&lt;date&gt;_&lt;id&gt;.java&#10;• solutions/&lt;platform&gt;/&lt;date&gt;_&lt;id&gt;.java.meta.json&#10;  { url, title, difficulty, tags, starter_code }" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="960" width="360" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dec_submit_now" value="submit&#10;flag on?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="470" y="990" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="submit_now" value="agent.submit(page, problem, code)&#10;&#10;LeetCode: grant clipboard perms →&#10;goto url → click Java tab → focus&#10;.monaco-editor → Ctrl+A + Delete →&#10;navigator.clipboard.writeText(code)&#10;→ Ctrl+V (fallback: keyboard.type) →&#10;click Submit → wait verdict selector&#10;→ (status, runtime)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="600" y="960" width="320" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="log_row" value="append(now_row(...))&#10;src/excel_logger.py&#10;&#10;Row: Date, Platform, Problem#, Title,&#10;Difficulty, Tags, Status, Language,&#10;Runtime, Notes&#10;&#10;Status = 'dry-run' | verdict | 'submit-error'" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="940" y="960" width="320" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- per-problem edges -->
+        <mxCell id="e_run_base" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="run_loop" target="base_session">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_base_pick" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="base_session" target="pick">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pick_solver" value="statement,&#10;starter_code" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;" edge="1" parent="1" source="pick" target="solver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_solver_save" value="java code" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;" edge="1" parent="1" source="solver" target="save_sol">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_save_dec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="save_sol" target="dec_submit_now">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dec_submit_yes" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;" edge="1" parent="1" source="dec_submit_now" target="submit_now">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dec_submit_no" value="no → status='dry-run'" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;" edge="1" parent="1" source="dec_submit_now" target="log_row">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_submit_log" value="verdict,&#10;runtime" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;" edge="1" parent="1" source="submit_now" target="log_row">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============ STORAGE (right side) ============ -->
+        <mxCell id="storage_section" value="Filesystem artifacts" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#666666;dashed=1;verticalAlign=top;fontStyle=1;fontSize=12;align=left;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="380" width="270" height="620" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fs_cookies" value="cookies/&#10;├─ leetcode.json&#10;├─ codeforces.json&#10;├─ hackerrank.json&#10;└─ codechef.json" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="420" width="230" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fs_solutions" value="solutions/&lt;platform&gt;/&#10;├─ YYYY-MM-DD_&lt;id&gt;.java&#10;└─ YYYY-MM-DD_&lt;id&gt;.java.meta.json&#10;    (url, title, tags, starter…)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="540" width="230" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fs_xlsx" value="logs/solutions.xlsx&#10;(openpyxl workbook)&#10;&#10;Fallback if locked:&#10;logs/solutions_YYYYMMDD.xlsx" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="670" width="230" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fs_profile" value=".chrome-profile/&#10;(persistent Chrome user data&#10; used by CDP-launch path)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="810" width="230" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fs_env" value=".env&#10;GROQ_API_KEY, GROQ_MODEL,&#10;DRY_RUN, HEADLESS, LANGUAGE" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="910" width="230" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- storage edges from producers -->
+        <mxCell id="e_cookie_out_fs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;strokeColor=#d6b656;" edge="1" parent="1" source="cookie_out" target="fs_cookies">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_base_cookies_read" value="read" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;strokeColor=#d6b656;fontSize=10;" edge="1" parent="1" source="fs_cookies" target="base_session">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_save_fs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;strokeColor=#d6b656;" edge="1" parent="1" source="save_sol" target="fs_solutions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_log_fs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;strokeColor=#d6b656;" edge="1" parent="1" source="log_row" target="fs_xlsx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pending_read_xlsx" value="list_pending&#10;(scan Status='dry-run')" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;strokeColor=#d6b656;fontSize=10;" edge="1" parent="1" source="fs_xlsx" target="submit_pending">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pending_read_sols" value="load .java + .meta.json" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;strokeColor=#d6b656;fontSize=10;" edge="1" parent="1" source="fs_solutions" target="submit_pending">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_profile_fs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;strokeColor=#d6b656;" edge="1" parent="1" source="chrome_profile" target="fs_profile">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_env_fs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;strokeColor=#d6b656;" edge="1" parent="1" source="dotenv" target="fs_env">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============ EXTERNAL SERVICES (bottom-right) ============ -->
+        <mxCell id="ext_section" value="External services / browser" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#666666;dashed=1;verticalAlign=top;fontStyle=1;fontSize=12;align=left;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1200" width="1520" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ext_groq" value="Groq Cloud API&#10;/openai/v1/chat/completions&#10;qwen/qwen3-32b (primary)&#10;llama-3.3-70b-versatile (fallback)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1240" width="260" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ext_chrome" value="Google Chrome&#10;(system install)&#10;channel='chrome' + CDP" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="380" y="1240" width="220" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ext_lc" value="leetcode.com&#10;GraphQL + monaco editor" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="640" y="1240" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ext_cf" value="codeforces.com" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="870" y="1240" width="160" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ext_hr" value="hackerrank.com" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="1240" width="160" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ext_cc" value="codechef.com" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="1240" width="160" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- external edges -->
+        <mxCell id="e_solver_groq" value="chat.completions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#82b366;fontSize=10;" edge="1" parent="1" source="solver" target="ext_groq">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_base_chrome" value="launch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#82b366;fontSize=10;" edge="1" parent="1" source="base_session" target="ext_chrome">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_login_chrome" value="CDP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#82b366;fontSize=10;" edge="1" parent="1" source="path_b" target="ext_chrome">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pick_lc" value="GraphQL + HTML" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#82b366;fontSize=10;" edge="1" parent="1" source="pick" target="ext_lc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_submit_lc" value="submit + verdict" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#82b366;fontSize=10;" edge="1" parent="1" source="submit_now" target="ext_lc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- config wires -->
+        <mxCell id="e_config_login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="config" target="login_mod">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_config_base" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="config" target="base_session">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_config_solver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="config" target="solver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
