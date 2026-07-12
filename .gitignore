@@ -8,9 +8,7 @@ cookies/*.json
 storage_state.json
 
 # logs & generated artifacts
-logs/*.xlsx
-logs/*.log
-log.txt
+
 solutions/**/*.java
 solutions/**/*.meta.json
 
