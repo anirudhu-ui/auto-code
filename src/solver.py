@@ -15,7 +15,10 @@ Rules:
 - Read input from stdin OR implement the required class/method signature (depending on platform hint).
 - Fast I/O when helpful (BufferedReader, StringBuilder).
 - No prose. No explanations. Output ONLY a fenced code block: ```{lang} ... ```
-- Correct handling of edge cases.
+- Correct handling of edge cases; use `long` not `int` if values could overflow.
+- Trace your logic against the sample input before finalizing — it must match the sample output.
+- Recursive helpers that mutate a primitive don't propagate in Java — return the value or use memoization (required for overlapping-subproblem DP; plain unmemoized recursion TLEs).
+- Match algorithm complexity to constraints (don't brute-force large n).
 - Do not include package declaration.
 - Class name: `Main` for stdin-based platforms (Codeforces/CodeChef/HackerRank stdin problems).
 - LeetCode: use `class Solution` with the exact method signature given in the starter code."""
@@ -54,8 +57,9 @@ def _extract(text: str, lang: str) -> str:
     )
 
 
-@retry(stop=stop_after_attempt(3), wait=wait_exponential(min=2, max=15))
-def _call(client: Groq, model: str, sys_prompt: str, user: str) -> str:
+@retry(stop=stop_after_attempt(3), wait=wait_exponential(min=2, max=15),
+       reraise=True)
+def _call(client: Groq, model: str, sys_prompt: str, user: str, max_tokens: int) -> str:
     resp = client.chat.completions.create(
         model=model,
         messages=[
@@ -63,9 +67,31 @@ def _call(client: Groq, model: str, sys_prompt: str, user: str) -> str:
             {"role": "user", "content": user},
         ],
         temperature=0.2,
-        max_tokens=8192,
+        max_tokens=max_tokens,
     )
     return resp.choices[0].message.content or ""
+
+
+# Groq enforces per-model, per-org TPM (tokens-per-minute) limits independent
+# of context window size — llama-3.3-70b-versatile is capped at 12000 TPM on
+# this org's tier, so max_tokens + prompt tokens must stay well under that.
+# qwen/qwen3-32b has more headroom (reasoning model, separate/higher limit).
+MAX_TOKENS_BY_MODEL = {
+    "llama-3.3-70b-versatile": 6000,
+    "qwen/qwen3-32b": 4500,
+}
+DEFAULT_MAX_TOKENS = 4096
+
+# Rough token estimate: ~4 chars/token. qwen's 6000 TPM cap is SMALLER than
+# llama fallback's 12000 TPM, so any prompt that wouldn't fit under qwen's
+# budget is a guaranteed 413 there — skip straight to llama instead of
+# wasting a call+retry on a request that can't possibly succeed.
+QWEN_TPM_LIMIT = 6000
+CHARS_PER_TOKEN = 4
+
+
+def _estimate_tokens(*texts: str) -> int:
+    return sum(len(t) for t in texts) // CHARS_PER_TOKEN
 
 
 def solve(problem_statement: str, platform: str, starter_code: str | None = None) -> Solution:
@@ -78,10 +104,21 @@ def solve(problem_statement: str, platform: str, starter_code: str | None = None
         user += f"\nStarter code (use this signature exactly):\n```{LANGUAGE}\n{starter_code}\n```\n"
     user += f"\nOutput ONE {LANGUAGE} code block. No other text."
     try:
-        raw = _call(client, GROQ_MODEL, sys_prompt, user)
-        model_used = GROQ_MODEL
-    except Exception:
-        raw = _call(client, GROQ_FALLBACK, sys_prompt, user)
+        qwen_max = MAX_TOKENS_BY_MODEL.get(GROQ_MODEL, DEFAULT_MAX_TOKENS)
+        est = _estimate_tokens(sys_prompt, user) + qwen_max
+        if GROQ_MODEL == "qwen/qwen3-32b" and est > QWEN_TPM_LIMIT:
+            raise RuntimeError(
+                f"skipping qwen — estimated {est} tokens exceeds its "
+                f"{QWEN_TPM_LIMIT} TPM cap, guaranteed 413"
+            )
+        raw = _call(client, GROQ_MODEL, sys_prompt, user, qwen_max)
+        code = _extract(raw, LANGUAGE)  # inside try: truncated/no-code output
+        model_used = GROQ_MODEL         # must also trigger fallback, not just 413s
+    except Exception as primary_err:
+        print(f"[solver] primary model {GROQ_MODEL} failed, falling back "
+              f"to {GROQ_FALLBACK}. Primary error: {primary_err}")
+        raw = _call(client, GROQ_FALLBACK, sys_prompt, user,
+                    MAX_TOKENS_BY_MODEL.get(GROQ_FALLBACK, DEFAULT_MAX_TOKENS))
+        code = _extract(raw, LANGUAGE)
         model_used = GROQ_FALLBACK
-    code = _extract(raw, LANGUAGE)
     return Solution(code=code, model=model_used, raw=raw)

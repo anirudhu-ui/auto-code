@@ -22,6 +22,11 @@ LANGUAGE = os.getenv("LANGUAGE", "java").lower()
 HEADLESS = os.getenv("HEADLESS", "false").lower() == "true"
 
 PLATFORMS = ["leetcode", "codeforces", "hackerrank", "codechef"]
+# codeforces excluded from default random rotation — qwen's 6000 TPM cap is
+# too tight for CF-length problem statements, every run wastes a guaranteed
+# 413 before falling back to llama. Still runnable explicitly via
+# --platform codeforces.
+DEFAULT_ROTATION = ["leetcode", "hackerrank"]
 
 PLATFORM_URLS = {
     "leetcode": "https://leetcode.com",

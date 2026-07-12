@@ -15,7 +15,7 @@ import re
 import traceback
 from datetime import date
 from pathlib import Path
-from .config import PLATFORMS, PROBLEMS_PER_RUN, DRY_RUN, LANGUAGE, SOL_DIR
+from .config import PLATFORMS, DEFAULT_ROTATION, PROBLEMS_PER_RUN, DRY_RUN, LANGUAGE, SOL_DIR
 from .solver import solve
 from .excel_logger import append, now_row, list_pending, mark_status
 from .agents.base import Problem
@@ -201,7 +201,7 @@ def main() -> None:
         print("DRY_RUN mode (no submit). Pass --submit to submit.")
 
     for _ in range(args.count):
-        platform = args.platform or random.choice(PLATFORMS)
+        platform = args.platform or random.choice(DEFAULT_ROTATION)
         try:
             run_one(platform, submit=args.submit)
         except Exception as e:
